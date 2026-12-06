@@ -277,12 +277,24 @@ During the initial `v2.5` run (20k steps at `40%` BARC synthetic tasks generated
 3. **`64x64` canvas + random integer zoom (`1x` to `4x`)** *(key MIT VARC lesson)*: scale small grids randomly during pretraining and TTT for multi-scale generalization.
 4. **Multi-trajectory `TTT v4`**: merge 2 independent TTT trajectories in Pixel-PoE on hard tasks where predictions miss by 1-3 pixels.
 
-### Horizon 3: Comparing Against MIT (`VARC 54.5-60.4%`)
+### Horizon 3: MIT VARC Territory (`55-62%` on ARC-AGI-1)
 The gap vs **VARC (MIT CSAIL)** breaks down into two measurable factors:
 - **~40% compute volume**: 8x H100 clusters over 100+ epochs of 400k tasks vs 1 GPU for ~10h.
 - **~60% active capacity & multi-scale zoom**: `18M + 55M = 73M` active params + `64x64` canvas scaling vs our `6.4M` active params.
 
-Conversely, **PEAR already includes several mechanisms absent from VARC** (`mHC`, `TopologyEngram2D`, closed-loop bidirectional $X \to Y \to \hat{X}$, Bayesian `TTT v3`, and `PEAR-Symbolic v2`). Scaling `PEAR v3` on multi-epoch training provides a direct path toward `50-60%+` on ARC-AGI-1 while staying 100% open-source and 0-LLM.
+Conversely, **PEAR already includes several mechanisms absent from VARC** (`mHC`, `TopologyEngram2D`, closed-loop bidirectional $X \to Y \to \hat{X}$, Bayesian `TTT v3`, and `PEAR-Symbolic v2`). Scaling `PEAR v3` with a few hundred dollars of GPU compute puts **`55-62%` on ARC-AGI-1** within reach while staying 100% open-source and 0-LLM.
+
+### Horizon 4: `PEAR v4` (`75%+` on ARC-AGI-1 & ARC-AGI-2 Research Frontier)
+Past `60-65%` on ARC-AGI-1 (and on **ARC-AGI-2**'s multi-step compositional puzzles), scaling pure pixel-to-pixel models alone hits a ceiling. That is where the real research begins.
+
+Preceded by a systematic survey and controlled ablations on what works on ARC-AGI-2, **`PEAR v4`** targets two high-level directions (architecture details kept under active research):
+- **Neural-guided verified program synthesis**: coupling neural perception with symbolic search to compose and verify multi-step rules.
+- **Structured latent test-time search**: optimizing over compact latent rule representations to minimize demonstration inconsistency before decoding.
+
+**Milestone summary:**
+- **`45-50%` on ARC-AGI-1**: within reach on 1 GPU with `PEAR v3`.
+- **`55-62%` (MIT VARC level)**: a matter of a few hundred dollars of GPU compute + `PEAR v3`.
+- **`75%+` / ARC-AGI-2**: core research target for `PEAR v4` (neuro-symbolic synthesis + latent test-time search).
 
 ---
 
