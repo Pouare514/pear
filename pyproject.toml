@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pear-arc-agi"
+version = "1.0.0"
+description = "PEAR (Pixel-Equivariant Adaptive Reasoning): from-scratch, 0-LLM tri-engine neuro-symbolic reasoning system for ARC-AGI."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Julien Picoron" },
+]
+keywords = [
+    "arc-agi",
+    "pytorch",
+    "deep-learning",
+    "test-time-training",
+    "neuro-symbolic",
+    "transformers",
+    "computer-vision",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.2.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.1.0",
+]
+plots = [
+    "matplotlib>=3.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pear*"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "B", "C4"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

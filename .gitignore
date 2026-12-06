@@ -1,0 +1,114 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Environments
+.env
+.env.*
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Agent / local tooling scratch
+.agent/
+scratch/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Static analyzers / Cython
+.pytype/
+.mypy_cache/
+.ruff_cache/
+cython_debug/
+
+# Model weights, checkpoints & archives (never commit to Git)
+checkpoints/
+checkpoints_v2/
+arc_checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.zip
+*.tar.gz
+*.tgz
+
+# Datasets (downloaded automatically at runtime / Colab)
+data/
+arc_data/
+re_arc_data/
+barc_data/
+
+# Logs, temporary eval state & experiment trackers
+logs/
+wandb/
+*.log
+*.tmp
+eval_progress.json
+eval_report.json
+eval_summary.json
+ablation_results/
